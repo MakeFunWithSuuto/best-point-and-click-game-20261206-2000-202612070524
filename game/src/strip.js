@@ -161,7 +161,7 @@ export function drawStrip(ctx, state, hover, held, t) {
   }
   ctx.font = `14px ${FONT_SANS}`;
   ctx.fillStyle = 'rgba(244,234,210,0.6)';
-  ctx.fillText('H for a hint', x, STRIP.y + 116);
+  ctx.fillText('H hint   N sound on/off', x, STRIP.y + 116);
 
   // The name of the item under the pointer, on a label above its slot.
   if (hover?.kind === 'item') {

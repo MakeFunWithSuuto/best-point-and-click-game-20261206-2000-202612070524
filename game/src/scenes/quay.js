@@ -151,7 +151,7 @@ export const quay = {
       { id: 'telescope', name: 'the penny telescope', verb: 'use', box: [530, 364, 86, 108], stand: [520, 486], face: 1 },
       { id: 'lighthouse', name: 'Hollowmere Light', verb: 'look', box: [660, 140, 120, 166], stand: [700, 486], face: 1, marker: [790, 236] },
       { id: 'ferry', name: 'the ferry', verb: state.flags.ferryReady ? 'go' : 'look', box: [740, 360, 140, 96], stand: [800, 488], face: 1, exit: state.flags.ferryReady ? { to: 'rock', entry: 'quay', dir: -Math.PI / 2 } : null },
-      { id: 'osk', name: 'Osk the Ferryman', verb: 'talk', npc: true, box: [880, 236, 110, 270], stand: [840, 512], face: 1, marker: [1010, 300] },
+      { id: 'osk', name: 'Osk the Ferryman', verb: 'talk', npc: true, box: [880, 236, 110, 270], stand: [840, 512], face: 1, marker: [950, 194] },
       { id: 'clockArch', name: 'Tock\'s clock tower', verb: 'go', box: [1050, 312, 110, 140], stand: [1100, 480], face: 1, exit: { to: 'clock', entry: 'quay', dir: -Math.PI / 2 } },
       { id: 'marketSteps', name: 'the steps to Lantern Row', verb: 'go', box: [0, 490, 100, 102], stand: [60, 560], face: -1, exit: { to: 'market', entry: 'quay', dir: Math.PI * 0.75 } },
     ];
