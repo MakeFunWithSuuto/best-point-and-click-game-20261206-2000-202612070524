@@ -1,7 +1,7 @@
 // Wick Quay at dusk: the post office on the left, Tock's clock tower on the right, the ferry tied
 // up at the quay edge, and far out across the harbour, the dark lighthouse under the last light.
-import { contactShadow, glow, paintShape, rgba, washBands, waterShimmer, wobblyRect } from '../painter.js';
-import { duskSky, farLighthouse, houseFront, litWindow, quayStones, stilts } from './kit.js';
+import { contactShadow, floorPool, glow, paintCobbles, paintShape, rgba, washBands, waterShimmer, wobblyRect } from '../painter.js';
+import { duskSky, farLighthouse, houseFront, litWindow, stilts } from './kit.js';
 import { drawOsk } from '../actors/osk.js';
 import { FONT_SERIF } from '../config.js';
 
@@ -93,7 +93,10 @@ export const quay = {
     litWindow(ctx, rng, 1088, 220, 34, 50, true);
 
     // The quay, its edge and the steps down to Lantern Row.
-    quayStones(ctx, rng, 0, QUAY_TOP, 1280, 592 - QUAY_TOP);
+    paintCobbles(ctx, rng, QUAY_TOP, 592, '#565a72', { top: 10, bottom: 30, sheen: '#f0a070' });
+    floorPool(ctx, 462, 500, 230, 60, '#ffc870', 0.35);
+    floorPool(ctx, 287, 470, 120, 26, '#ffc870', 0.25);
+    floorPool(ctx, 1105, 470, 110, 24, '#ffb860', 0.22);
     paintShape(ctx, rng, wobblyRect(-4, QUAY_TOP - 6, 1288, 14, rng, 1), '#8a8fa0', { strokes: 30, angle: 0, edge: 0.5 });
     paintShape(ctx, rng, [[0, 500], [70, 500], [96, 592], [0, 592]], '#2a2c40', { strokes: 12, edge: 0.4 });
     for (let i = 0; i < 4; i += 1) {
@@ -144,11 +147,11 @@ export const quay = {
 
   hotspots(state) {
     return [
-      { id: 'postDoor', name: 'the Post Office', verb: 'go', box: [240, 300, 96, 152], stand: [290, 478], face: -1, exit: { to: 'postOffice', entry: 'quay', dir: -Math.PI / 2 } },
+      { id: 'postDoor', name: 'the Post Office', verb: 'go', box: [240, 300, 96, 152], stand: [290, 478], face: -1, marker: [288, 404], exit: { to: 'postOffice', entry: 'quay', dir: -Math.PI / 2 } },
       { id: 'telescope', name: 'the penny telescope', verb: 'use', box: [530, 364, 86, 108], stand: [520, 486], face: 1 },
-      { id: 'lighthouse', name: 'Hollowmere Light', verb: 'look', box: [660, 140, 120, 166], stand: [700, 486], face: 1 },
+      { id: 'lighthouse', name: 'Hollowmere Light', verb: 'look', box: [660, 140, 120, 166], stand: [700, 486], face: 1, marker: [790, 236] },
       { id: 'ferry', name: 'the ferry', verb: state.flags.ferryReady ? 'go' : 'look', box: [740, 360, 140, 96], stand: [800, 488], face: 1, exit: state.flags.ferryReady ? { to: 'rock', entry: 'quay', dir: -Math.PI / 2 } : null },
-      { id: 'osk', name: 'Osk the Ferryman', verb: 'talk', npc: true, box: [880, 236, 110, 270], stand: [840, 512], face: 1 },
+      { id: 'osk', name: 'Osk the Ferryman', verb: 'talk', npc: true, box: [880, 236, 110, 270], stand: [840, 512], face: 1, marker: [1010, 300] },
       { id: 'clockArch', name: 'Tock\'s clock tower', verb: 'go', box: [1050, 312, 110, 140], stand: [1100, 480], face: 1, exit: { to: 'clock', entry: 'quay', dir: -Math.PI / 2 } },
       { id: 'marketSteps', name: 'the steps to Lantern Row', verb: 'go', box: [0, 490, 100, 102], stand: [60, 560], face: -1, exit: { to: 'market', entry: 'quay', dir: Math.PI * 0.75 } },
     ];

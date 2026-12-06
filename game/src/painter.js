@@ -235,3 +235,114 @@ export function waterShimmer(ctx, x, y, w, h, time, color, density = 40, seed = 
   }
   ctx.restore();
 }
+
+/**
+ * Floorboards running away from the viewer: board edges converge on a vanishing point above the
+ * floor, each board a slightly different tone with grain along it and the odd butt joint.
+ */
+export function paintPlanks(ctx, rng, y0, y1, color, options = {}) {
+  const { vanishX = 640, vanishY = y0 - 520, spacing = 96, width = 1280 } = options;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, y0, width, y1 - y0);
+  ctx.clip();
+  const toward = (x, y) => x + ((vanishX - x) * (y1 - y)) / (y1 - vanishY);
+  for (let x = -spacing * 6; x < width + spacing * 6; x += spacing) {
+    const tone = shade(color, rng.range(-0.14, 0.1));
+    const quad = [[toward(x, y0), y0], [toward(x + spacing, y0), y0], [x + spacing, y1], [x, y1]];
+    tracePath(ctx, quad);
+    ctx.fillStyle = tone;
+    ctx.fill();
+    ctx.strokeStyle = rgba(shade(color, -0.6), 0.9);
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(quad[0][0], y0);
+    ctx.lineTo(x, y1);
+    ctx.stroke();
+    for (let i = 0; i < 7; i += 1) {
+      const t = rng();
+      const yy = y0 + (y1 - y0) * rng();
+      const xa = toward(x + spacing * t, yy);
+      ctx.strokeStyle = rgba(shade(tone, rng.range(-0.3, 0.2)), 0.22);
+      ctx.lineWidth = rng.range(1, 3);
+      ctx.beginPath();
+      ctx.moveTo(xa, yy);
+      ctx.lineTo(toward(x + spacing * t, yy + 40), yy + 40);
+      ctx.stroke();
+    }
+    const jy = y0 + (y1 - y0) * rng.range(0.2, 0.9);
+    ctx.strokeStyle = rgba(shade(color, -0.6), 0.7);
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(toward(x, jy), jy);
+    ctx.lineTo(toward(x + spacing, jy), jy);
+    ctx.stroke();
+  }
+  const g = ctx.createLinearGradient(0, y0, 0, y1);
+  g.addColorStop(0, 'rgba(8,6,14,0.45)');
+  g.addColorStop(0.5, 'rgba(8,6,14,0.1)');
+  g.addColorStop(1, 'rgba(8,6,14,0.3)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, y0, width, y1 - y0);
+  ctx.restore();
+}
+
+/**
+ * Cobbles or flagstones in rows that grow toward the viewer, each stone lit on its top edge and
+ * set in dark gaps; `sheen` paints a wet reflection of the sky colour across them.
+ */
+export function paintCobbles(ctx, rng, y0, y1, color, options = {}) {
+  const { top = 9, bottom = 30, ratio = 1.7, sheen = null, width = 1280 } = options;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, y0, width, y1 - y0);
+  ctx.clip();
+  ctx.fillStyle = shade(color, -0.6);
+  ctx.fillRect(0, y0, width, y1 - y0);
+  let y = y0;
+  let row = 0;
+  while (y < y1) {
+    const t = (y - y0) / (y1 - y0);
+    const h = top + (bottom - top) * t;
+    const w = h * ratio;
+    let x = row % 2 ? -w / 2 : 0;
+    while (x < width) {
+      const cw = w * rng.range(0.8, 1.15);
+      const tone = shade(color, rng.range(-0.16, 0.12) + (1 - t) * -0.1);
+      const stone = blob(x + cw / 2, y + h / 2, cw / 2 - 1.5, h / 2 - 1.5, rng, 0.08, 12);
+      tracePath(ctx, stone);
+      const g = ctx.createLinearGradient(0, y, 0, y + h);
+      g.addColorStop(0, shade(tone, 0.22));
+      g.addColorStop(0.45, tone);
+      g.addColorStop(1, shade(tone, -0.3));
+      ctx.fillStyle = g;
+      ctx.fill();
+      x += cw;
+    }
+    y += h;
+    row += 1;
+  }
+  if (sheen) {
+    const g = ctx.createLinearGradient(0, y0, 0, y1);
+    g.addColorStop(0, rgba(sheen, 0.22));
+    g.addColorStop(0.4, rgba(sheen, 0.06));
+    g.addColorStop(1, rgba(sheen, 0));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, y0, width, y1 - y0);
+  }
+  const shadow = ctx.createLinearGradient(0, y0, 0, y1);
+  shadow.addColorStop(0, 'rgba(8,10,24,0.25)');
+  shadow.addColorStop(1, 'rgba(8,10,24,0.4)');
+  ctx.fillStyle = shadow;
+  ctx.fillRect(0, y0, width, y1 - y0);
+  ctx.restore();
+}
+
+/** A pool of light thrown on the floor by a lamp: a flattened additive ellipse. */
+export function floorPool(ctx, x, y, rx, ry, color, strength = 0.35) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(1, ry / rx);
+  glow(ctx, 0, 0, rx, color, strength);
+  ctx.restore();
+}

@@ -1,7 +1,7 @@
 // The lamp room at the top of Hollowmere Light: windows all round on the night, the great ringed
 // lens in the middle, its empty burner, the keeper's log on its lectern, and the hatch down.
 // Once lit, the lens blazes and its beam turns out across the sea.
-import { glow, paintCourses, paintShape, rgba, shade, washBands, wobblyRect } from '../painter.js';
+import { floorPool, glow, paintCobbles, paintShape, rgba, shade, washBands, wobblyRect } from '../painter.js';
 import { stars } from './kit.js';
 import { drawOsk } from '../actors/osk.js';
 
@@ -100,7 +100,8 @@ export const lampRoom = {
     ctx.lineTo(1280, 360);
     ctx.stroke();
     // Iron floor plate and the pedestal.
-    paintCourses(ctx, rng, 0, 412, 1280, 180, '#3a3a46', { rowHeight: 30, cellWidth: 120 });
+    paintCobbles(ctx, rng, 412, 592, '#4a4a58', { top: 14, bottom: 40, ratio: 2.6 });
+    floorPool(ctx, 640, 500, 380, 70, lit ? '#fff0b0' : '#8090c0', lit ? 0.45 : 0.15);
     paintShape(ctx, rng, [[560, 430], [720, 430], [740, 490], [540, 490]], '#2a2a34', { strokes: 20, light: { x: 640, y: 300 } });
     // The keeper's log on its lectern, left.
     paintShape(ctx, rng, wobblyRect(222, 380, 14, 110, rng, 0.5), '#5a3a26', { strokes: 6 });
@@ -148,15 +149,31 @@ export const lampRoom = {
       ctx.restore();
     }
     lens(ctx, t, lit, state.solved.includes('lens'));
-    // The burner inside: a wick standing up, or an empty holder.
-    ctx.fillStyle = '#2a1e14';
-    ctx.fillRect(624, 300, 32, 40);
+    // The burner inside the lens: a brass cup, with a wick standing up or a gull's nest in it.
+    ctx.fillStyle = 'rgba(30,22,14,0.55)';
+    ctx.beginPath();
+    ctx.ellipse(640, 316, 30, 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#a07a3a';
+    ctx.beginPath();
+    ctx.moveTo(618, 300);
+    ctx.lineTo(662, 300);
+    ctx.lineTo(654, 316);
+    ctx.lineTo(626, 316);
+    ctx.closePath();
+    ctx.fill();
     if (state.flags.wickIn) {
       ctx.fillStyle = '#c99a3c';
-      ctx.fillRect(636, 280, 8, 22);
+      ctx.fillRect(636, 282, 8, 20);
     } else {
-      ctx.fillStyle = 'rgba(220,220,210,0.8)';
-      for (let i = 0; i < 6; i += 1) ctx.fillRect(620 + i * 7, 292 + (i % 2) * 4, 10, 3);
+      ctx.strokeStyle = 'rgba(200,190,170,0.9)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 7; i += 1) {
+        ctx.beginPath();
+        ctx.moveTo(622 + i * 6, 300);
+        ctx.lineTo(628 + i * 5, 290 + (i % 3) * 2);
+        ctx.stroke();
+      }
     }
     if (lit) glow(ctx, 640, 276, 60, '#ffffff', 0.9);
   },

@@ -1,7 +1,7 @@
 // The dialogue panel along the top of the scene: a portrait, the speaker's name, the line typing
 // itself out, a ribbon when the speaker is drawing on something they remember, and the list of
 // things Pell can say when she has a choice. A click finishes a line or moves to the next.
-import { FONT_SANS, FONT_SERIF, LINE_MIN_SECONDS, LINE_SECONDS_PER_CHAR, TYPE_SPEED } from './config.js';
+import { FONT_SANS, FONT_SERIF, LINE_MIN_SECONDS, LINE_SECONDS_PER_CHAR, STAGE, TYPE_SPEED } from './config.js';
 import { SPEAKERS } from './speakers.js';
 import { rgba } from './painter.js';
 
@@ -9,7 +9,7 @@ const PANEL = { x: 22, y: 14, w: 1236, pad: 20, portrait: 50 };
 const TEXT_X = PANEL.x + PANEL.pad * 2 + PANEL.portrait * 2;
 const TEXT_W = PANEL.w - (TEXT_X - PANEL.x) - PANEL.pad;
 const LINE_H = 31;
-const CHOICE_H = 36;
+const CHOICE_H = 33;
 
 export function createDialogue() {
   return { line: null, choice: null };
@@ -79,8 +79,15 @@ export function advance(dialogue) {
   line.resolve();
 }
 
+/** Pell's choices sit at the foot of the scene, so the faces of whoever she is talking to stay in view. */
+function choiceTop(dialogue) {
+  const h = Math.max(PANEL.pad * 2 + 30 + dialogue.choice.choices.length * CHOICE_H, PANEL.portrait * 2 + PANEL.pad * 2);
+  return { top: STAGE.height - h - 12, h };
+}
+
 function choiceRows(dialogue) {
-  return dialogue.choice.choices.map((choice, i) => ({ choice, y: PANEL.y + PANEL.pad + 30 + i * CHOICE_H }));
+  const { top } = choiceTop(dialogue);
+  return dialogue.choice.choices.map((choice, i) => ({ choice, y: top + PANEL.pad + 30 + i * CHOICE_H }));
 }
 
 /** Which choice row (x, y) is over, or -1. */
@@ -123,20 +130,20 @@ function drawPortrait(ctx, speakerId, cx, cy, t, talking) {
   ctx.stroke();
 }
 
-function panel(ctx, h) {
+function panel(ctx, h, top = PANEL.y) {
   ctx.save();
   ctx.shadowColor = 'rgba(0,0,0,0.45)';
   ctx.shadowBlur = 18;
   ctx.shadowOffsetY = 4;
   ctx.fillStyle = 'rgba(18,22,40,0.9)';
   ctx.beginPath();
-  ctx.roundRect(PANEL.x, PANEL.y, PANEL.w, h, 14);
+  ctx.roundRect(PANEL.x, top, PANEL.w, h, 14);
   ctx.fill();
   ctx.restore();
   ctx.strokeStyle = 'rgba(242,197,110,0.45)';
   ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.roundRect(PANEL.x + 5, PANEL.y + 5, PANEL.w - 10, h - 10, 10);
+  ctx.roundRect(PANEL.x + 5, top + 5, PANEL.w - 10, h - 10, 10);
   ctx.stroke();
 }
 
@@ -200,12 +207,12 @@ export function drawDialogue(ctx, dialogue, t) {
     }
   } else if (dialogue.choice) {
     const rows = choiceRows(dialogue);
-    const h = PANEL.pad * 2 + 30 + rows.length * CHOICE_H;
-    panel(ctx, Math.max(h, PANEL.portrait * 2 + PANEL.pad * 2));
-    drawPortrait(ctx, 'pell', PANEL.x + PANEL.pad + PANEL.portrait, PANEL.y + PANEL.pad + PANEL.portrait, t, false);
+    const { top, h } = choiceTop(dialogue);
+    panel(ctx, h, top);
+    drawPortrait(ctx, 'pell', PANEL.x + PANEL.pad + PANEL.portrait, top + PANEL.pad + PANEL.portrait, t, false);
     ctx.font = `bold 19px ${FONT_SANS}`;
     ctx.fillStyle = SPEAKERS.pell.color;
-    ctx.fillText('Pell could say…', TEXT_X, PANEL.y + PANEL.pad + 18);
+    ctx.fillText('Pell could say…', TEXT_X, top + PANEL.pad + 18);
     rows.forEach(({ choice, y }, i) => {
       const hot = i === dialogue.choice.hover;
       if (hot) {

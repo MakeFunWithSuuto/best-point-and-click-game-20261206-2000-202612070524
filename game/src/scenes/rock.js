@@ -79,8 +79,8 @@ export const rock = {
     }
 
     // The tower, rising out of frame.
-    paintShape(ctx, rng, [[TOWER.x0, 480], [TOWER.x0 + 40, -10], [TOWER.x1 - 40, -10], [TOWER.x1, 480]], '#d8d0c0', { strokes: 160, angle: Math.PI / 2, length: 60, texture: 0.16, light: { x: 300, y: 120, lift: 0.1, drop: 0.55 } });
-    paintShape(ctx, rng, [[TOWER.x0 + 14, 210], [TOWER.x0 + 30, 90], [TOWER.x1 - 30, 90], [TOWER.x1 - 14, 210]], '#a4462f', { strokes: 60, angle: Math.PI / 2, texture: 0.18, light: { x: 300, y: 120, lift: 0.05, drop: 0.5 } });
+    paintShape(ctx, rng, [[TOWER.x0, 480], [TOWER.x0 + 40, -10], [TOWER.x1 - 40, -10], [TOWER.x1, 480]], '#9a9aa8', { strokes: 160, angle: Math.PI / 2, length: 60, texture: 0.16, light: { x: 300, y: 120, lift: 0.12, drop: 0.6 } });
+    paintShape(ctx, rng, [[TOWER.x0 + 14, 210], [TOWER.x0 + 30, 90], [TOWER.x1 - 30, 90], [TOWER.x1 - 14, 210]], '#8a3a2a', { strokes: 60, angle: Math.PI / 2, texture: 0.18, light: { x: 300, y: 120, lift: 0.05, drop: 0.55 } });
     // Its small window and the door.
     paintShape(ctx, rng, wobblyRect(830, 150, 40, 56, rng, 1), state.flags.lightLit ? '#ffe0a0' : '#1a1e34', { strokes: 6 });
     paintShape(ctx, rng, [[790, 480], [790, 350], [850, 318], [910, 350], [910, 480]], '#3a3a44', { strokes: 20 });

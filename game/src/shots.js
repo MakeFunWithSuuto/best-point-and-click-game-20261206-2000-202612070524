@@ -44,7 +44,7 @@ const STAGES = {
       { text: 'Night, Auntie.', value: 'bye' },
     ],
     choiceHover: 0,
-    pointer: [700, 102],
+    pointer: [700, 388],
   },
   clock: {
     scene: 'clock',

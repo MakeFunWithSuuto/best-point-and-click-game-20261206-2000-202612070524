@@ -63,13 +63,14 @@ function drawHotspotMarkers(ctx, game, t) {
     ctx.font = `16px ${FONT_SERIF}`;
     const label = spot.name.replace(/^the /, '');
     const lw = ctx.measureText(label).width + 16;
+    const lx = Math.max(6 + lw / 2, Math.min(STAGE.width - 6 - lw / 2, cx));
     ctx.fillStyle = 'rgba(18,22,40,0.8)';
     ctx.beginPath();
-    ctx.roundRect(cx - lw / 2, cy + 26, lw, 23, 7);
+    ctx.roundRect(lx - lw / 2, cy + 26, lw, 23, 7);
     ctx.fill();
     ctx.fillStyle = '#f4ead2';
     ctx.textAlign = 'center';
-    ctx.fillText(label, cx, cy + 43);
+    ctx.fillText(label, lx, cy + 43);
     ctx.textAlign = 'left';
   }
 }

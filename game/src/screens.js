@@ -59,32 +59,34 @@ export function drawTitle(ctx, game, t) {
 export const LETTER = 'Dear Keeper. The Light has been dark ten winters and we have stopped asking why. The night the ferry went down, the lamp was out because the oil boat never came; that was the town\'s fault and not yours. Come back up. We will bring the oil. — Wendle, Brine, Tock, and every child who ever counted your beam from bed.';
 
 export function drawEnding(ctx, game, t) {
-  ctx.fillStyle = 'rgba(8,10,20,0.62)';
+  ctx.fillStyle = 'rgba(8,10,20,0.35)';
   ctx.fillRect(0, 0, VIEW.width, STAGE.height);
-  ctx.fillStyle = 'rgba(234,220,184,0.96)';
+  ctx.fillStyle = 'rgba(234,220,184,0.95)';
   ctx.beginPath();
-  ctx.roundRect(190, 40, 900, 500, 14);
+  ctx.roundRect(40, 40, 560, 510, 14);
   ctx.fill();
-  ctx.textAlign = 'center';
-  ctx.font = `bold 40px ${FONT_SERIF}`;
+  ctx.strokeStyle = '#a4462f';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(52, 52, 536, 486, 10);
+  ctx.stroke();
+  ctx.font = `bold 32px ${FONT_SERIF}`;
   ctx.fillStyle = '#4a2a22';
-  ctx.fillText('Hollowmere Light burns again', 640, 102);
-  ctx.textAlign = 'left';
-  ctx.font = `italic 21px ${FONT_SERIF}`;
+  ctx.fillText('Hollowmere Light burns again', 76, 100);
+  ctx.font = `italic 19px ${FONT_SERIF}`;
   ctx.fillStyle = '#2a1a14';
-  let y = 150;
-  for (const line of wrap(ctx, LETTER, 780)) {
-    ctx.fillText(line, 250, y);
-    y += 30;
+  let y = 142;
+  for (const line of wrap(ctx, LETTER, 490)) {
+    ctx.fillText(line, 76, y);
+    y += 27;
   }
-  y += 16;
-  ctx.font = `18px ${FONT_SANS}`;
+  y += 14;
+  ctx.font = `17px ${FONT_SANS}`;
   ctx.fillStyle = '#6a3a5a';
   const remembered = Object.values(game.state.memory).reduce((n, list) => n + list.length, 0);
-  ctx.fillText(`${game.state.solved.length} of ${THREADS.length} story threads tied off  ·  ${remembered} things the town remembers about you`, 250, y);
-  ctx.textAlign = 'center';
+  ctx.fillText(`${game.state.solved.length} of ${THREADS.length} story threads tied off`, 76, y);
+  ctx.fillText(`${remembered} things the town remembers about you`, 76, y + 24);
   ctx.font = `20px ${FONT_SERIF}`;
   ctx.fillStyle = `rgba(74,42,34,${0.6 + 0.4 * Math.sin(t * 3)})`;
-  ctx.fillText('Click to walk the round again', 640, 512);
-  ctx.textAlign = 'left';
+  ctx.fillText('Click to walk the round again', 76, 520);
 }

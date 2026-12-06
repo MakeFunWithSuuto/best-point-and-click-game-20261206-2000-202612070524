@@ -1,6 +1,6 @@
 // Tock's clock loft, inside the tower: the great clock face lit from behind by the moon, gears
 // as tall as a man, the borrowed ferry bell lashed to the chime hammer, and Tock's workbench.
-import { contactShadow, glow, paintCourses, paintShape, rgba, shade, washBands, wobblyRect } from '../painter.js';
+import { contactShadow, floorPool, glow, paintCourses, paintPlanks, paintShape, rgba, shade, washBands, wobblyRect } from '../painter.js';
 import { drawTock } from '../actors/tock.js';
 import { FONT_SERIF } from '../config.js';
 
@@ -99,17 +99,13 @@ export const clock = {
     ctx.beginPath();
     ctx.arc(FACE.x, FACE.y, FACE.r - 46, 0, Math.PI * 2);
     ctx.stroke();
-    // Mirrored numerals, read from inside the tower.
+    // Numerals painted on the inside of the glass for the keeper, so they read the right way in here.
     ctx.font = `bold 30px ${FONT_SERIF}`;
     ctx.fillStyle = 'rgba(30,24,30,0.85)';
     ctx.textAlign = 'center';
     NUMERALS.forEach((n, i) => {
-      const a = -Math.PI / 2 - (i / 12) * Math.PI * 2;
-      ctx.save();
-      ctx.translate(FACE.x + Math.cos(a) * (FACE.r - 24), FACE.y + Math.sin(a) * (FACE.r - 24) + 10);
-      ctx.scale(-1, 1);
-      ctx.fillText(n, 0, 0);
-      ctx.restore();
+      const a = -Math.PI / 2 + (i / 12) * Math.PI * 2;
+      ctx.fillText(n, FACE.x + Math.cos(a) * (FACE.r - 24), FACE.y + Math.sin(a) * (FACE.r - 24) + 10);
     });
     ctx.textAlign = 'left';
     // Spokes of the frame.
@@ -137,7 +133,11 @@ export const clock = {
     paintShape(ctx, rng, wobblyRect(880, 60, 16, 200, rng, 0.5), '#4a3a30', { strokes: 8 });
     paintShape(ctx, rng, wobblyRect(830, 60, 140, 14, rng, 0.5), '#4a3a30', { strokes: 8, angle: 0 });
     if (!state.solved.includes('chime')) {
-      paintShape(ctx, rng, [[856, 300], [864, 250], [888, 240], [912, 250], [920, 300]], '#d6a842', { strokes: 16, light: { x: 870, y: 230, lift: 0.3 } });
+      paintShape(ctx, rng, [[850, 302], [862, 292], [866, 256], [876, 242], [900, 242], [910, 256], [914, 292], [926, 302]], '#d6a842', { strokes: 16, light: { x: 870, y: 230, lift: 0.3 } });
+      ctx.fillStyle = '#8a6a24';
+      ctx.beginPath();
+      ctx.arc(888, 304, 6, 0, Math.PI * 2);
+      ctx.fill();
       ctx.strokeStyle = '#2a1a14';
       ctx.lineWidth = 3;
       ctx.beginPath();
@@ -161,12 +161,9 @@ export const clock = {
     paintShape(ctx, rng, wobblyRect(1160, 316, 12, 44, rng, 0.5), '#efe2c4', { strokes: 3 });
 
     // Floorboards.
-    paintCourses(ctx, rng, 0, FLOOR_Y, 1280, 592 - FLOOR_Y, '#4a3226', { rowHeight: 26, cellWidth: 380, mortar: '#1a100c', wobble: 0.6 });
-    const fg = ctx.createLinearGradient(0, FLOOR_Y, 0, 592);
-    fg.addColorStop(0, 'rgba(150,170,220,0.12)');
-    fg.addColorStop(1, 'rgba(10,8,20,0.4)');
-    ctx.fillStyle = fg;
-    ctx.fillRect(0, FLOOR_Y, 1280, 592 - FLOOR_Y);
+    paintPlanks(ctx, rng, FLOOR_Y, 592, '#5a3c2a', { spacing: 110 });
+    floorPool(ctx, 640, 500, 360, 60, '#b8c8f0', 0.22);
+    floorPool(ctx, 1080, 490, 160, 30, '#ffb860', 0.2);
   },
 
   animate(ctx, t, state) {
@@ -180,12 +177,12 @@ export const clock = {
     const minute = running ? t * 0.12 : 2;
     ctx.beginPath();
     ctx.moveTo(FACE.x, FACE.y);
-    ctx.lineTo(FACE.x - Math.cos(-Math.PI / 2 + (hour / 12) * Math.PI * 2) * 90, FACE.y + Math.sin(-Math.PI / 2 + (hour / 12) * Math.PI * 2) * 90);
+    ctx.lineTo(FACE.x + Math.cos(-Math.PI / 2 + (hour / 12) * Math.PI * 2) * 90, FACE.y + Math.sin(-Math.PI / 2 + (hour / 12) * Math.PI * 2) * 90);
     ctx.stroke();
     ctx.lineWidth = 6;
     ctx.beginPath();
     ctx.moveTo(FACE.x, FACE.y);
-    ctx.lineTo(FACE.x - Math.cos(-Math.PI / 2 + (minute / 12) * Math.PI * 2) * 130, FACE.y + Math.sin(-Math.PI / 2 + (minute / 12) * Math.PI * 2) * 130);
+    ctx.lineTo(FACE.x + Math.cos(-Math.PI / 2 + (minute / 12) * Math.PI * 2) * 130, FACE.y + Math.sin(-Math.PI / 2 + (minute / 12) * Math.PI * 2) * 130);
     ctx.stroke();
     // Gears, left, turning once oiled.
     gear(ctx, 300, 330, 110, 16, spin, '#a07a3a');

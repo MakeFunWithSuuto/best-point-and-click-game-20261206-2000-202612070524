@@ -1,6 +1,6 @@
 // Lantern Row, the night market on the canal bank: paper lanterns strung overhead, Auntie
 // Brine's pie stall, Smudge on the crates with the stolen oilcan, and the kite stall.
-import { contactShadow, glow, paintCourses, paintShape, shade, washBands, waterShimmer, wobblyRect } from '../painter.js';
+import { contactShadow, floorPool, glow, paintCobbles, paintShape, shade, washBands, waterShimmer, wobblyRect } from '../painter.js';
 import { houseFront, paperLantern, stars, stilts } from './kit.js';
 import { drawBrine } from '../actors/brine.js';
 import { drawSmudge } from '../actors/smudge.js';
@@ -77,13 +77,10 @@ export const market = {
       paintShape(ctx, rng, [[bx, 400], [bx + 170, 398], [bx + 150, 426], [bx + 20, 428]], '#4a3226', { strokes: 20, angle: 0, light: { x: bx + 80, y: 300 } });
     }
     // The bank: wet cobbles.
-    paintCourses(ctx, rng, 0, BANK, 1280, 592 - BANK, '#4a4c62', { rowHeight: 20, cellWidth: 36 });
+    paintCobbles(ctx, rng, BANK, 592, '#4c4e66', { top: 9, bottom: 26, sheen: '#ffb060' });
+    floorPool(ctx, 530, 500, 300, 60, '#ffb060', 0.3);
+    for (const lx of [200, 760, 1100]) floorPool(ctx, lx, 520, 140, 30, '#f2a541', 0.18);
     paintShape(ctx, rng, wobblyRect(-4, BANK - 6, 1288, 12, rng, 1), '#6a6e84', { strokes: 20, angle: 0 });
-    const g = ctx.createLinearGradient(0, BANK, 0, 592);
-    g.addColorStop(0, 'rgba(255,170,90,0.14)');
-    g.addColorStop(1, 'rgba(10,12,30,0.35)');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, BANK, 1280, 592 - BANK);
 
     // Steps up to the quay, left.
     paintShape(ctx, rng, [[0, 250], [130, 250], [150, 560], [0, 560]], '#2e3046', { strokes: 20 });

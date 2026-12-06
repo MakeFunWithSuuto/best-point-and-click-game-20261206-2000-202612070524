@@ -1,6 +1,6 @@
 // The Hollowmere post office: pigeonholes for every house, Wendle behind his counter, a window
 // framing the dark Light, and a cold iron stove that warms the whole room once it is lit.
-import { contactShadow, glow, paintCourses, paintShape, rgba, shade, washBands, wobblyRect } from '../painter.js';
+import { contactShadow, floorPool, glow, paintCourses, paintPlanks, paintShape, rgba, shade, washBands, wobblyRect } from '../painter.js';
 import { duskSky, farLighthouse, litWindow } from './kit.js';
 import { drawWendle } from '../actors/wendle.js';
 import { FONT_SERIF } from '../config.js';
@@ -167,12 +167,9 @@ export const postOffice = {
     litWindow(ctx, rng, 1232, 250, 22, 40, true);
 
     // Floorboards.
-    paintCourses(ctx, rng, 0, FLOOR_Y, 1280, 592 - FLOOR_Y, '#5a3c2c', { rowHeight: 27, cellWidth: 420, mortar: '#2a1810', wobble: 0.6 });
-    const g = ctx.createLinearGradient(0, FLOOR_Y, 0, 592);
-    g.addColorStop(0, 'rgba(20,10,10,0.35)');
-    g.addColorStop(1, 'rgba(20,10,10,0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, FLOOR_Y, 1280, 592 - FLOOR_Y);
+    paintPlanks(ctx, rng, FLOOR_Y, 592, '#6a4632', { spacing: 104 });
+    floorPool(ctx, 440, 520, 300, 50, '#ffcf80', 0.25);
+    if (warm) floorPool(ctx, 990, 500, 260, 50, '#ff8a3a', 0.3);
     // A rug before the counter.
     paintShape(ctx, rng, [[420, 488], [860, 488], [900, 566], [380, 566]], '#7a3a38', { strokes: 70, angle: 0, texture: 0.25 });
     ctx.strokeStyle = 'rgba(230,190,110,0.5)';

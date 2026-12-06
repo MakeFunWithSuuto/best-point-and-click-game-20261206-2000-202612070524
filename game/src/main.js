@@ -200,7 +200,9 @@ function update(dt) {
       }
     }
   }
+  const stepBefore = Math.floor(game.player.walk / Math.PI);
   updatePlayer(game.player, game.scene, dt);
+  if (game.player.moving && Math.floor(game.player.walk / Math.PI) !== stepBefore) game.audio.play('step');
   game.state.player = { x: game.player.x, y: game.player.y, face: game.player.face };
   updateDialogue(game.dialogue, dt);
   for (const timer of game.timers) timer.left -= dt;
