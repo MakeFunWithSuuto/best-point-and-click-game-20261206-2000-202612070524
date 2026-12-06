@@ -29,7 +29,7 @@ async function lightTheLamp(g) {
   await g.wait(0.5);
   g.flag('oskClimbed');
   g.sfx('door');
-  await g.say('osk', 'I saw it from the boat. I saw it, and my feet were on the stairs before I knew it.');
+  await g.say('osk', 'I saw it from the boat. Ten winters dark, and my feet were on the stairs before I knew it.', { memory: 'remembers everything you did tonight' });
 }
 
 async function lampOsk(g) {

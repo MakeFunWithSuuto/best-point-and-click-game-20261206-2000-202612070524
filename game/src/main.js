@@ -126,9 +126,12 @@ const handlers = {
       pickChoice(game.dialogue, Number(code.slice(5)) - 1);
       return true;
     }
-    if (code === 'Space' || code === 'Tab') {
-      if (game.dialogue.line) advance(game.dialogue);
-      else game.reveal = true;
+    if (code === 'Tab' || (code === 'Space' && !game.dialogue.line)) {
+      game.reveal = true;
+      return true;
+    }
+    if (code === 'Space') {
+      advance(game.dialogue);
       return true;
     }
     if (code === 'Enter') {

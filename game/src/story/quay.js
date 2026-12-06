@@ -54,6 +54,8 @@ async function oskTalk(g) {
     g.remember('osk', 'asked', 'You asked him to row you out to the Light.');
   } else if (s.flags.ferryReady) {
     await g.say('osk', 'The tide won\'t wait for us. Step into the boat when you\'re ready.', { memory: 'remembers he promised you' });
+  } else if (remembers(s, 'osk', 'photo') && !s.flags.bellHung) {
+    await g.say('osk', 'You showed me that photograph and didn\'t laugh. So, post-girl: what else have you brought me?', { memory: 'remembers the photograph you showed him' });
   } else if (s.flags.bellHung) {
     await g.say('osk', 'You brought back my bell. I\'ll not forget that.', { memory: 'remembers the bell you brought back' });
   } else {
