@@ -1,61 +1,45 @@
-// Every tuning number and colour in one place. The playfield is a fixed 1280x720 logical area;
-// the renderer scales it to the window, so no rule below depends on the screen size.
+// Tunable numbers for the whole game, kept in one place so pacing can be adjusted without
+// touching the logic that uses them.
 
-export const FIELD = { width: 1280, height: 720, groundY: 664 };
+/** The logical canvas: every scene is painted at this size and the page scales it to fit. */
+export const VIEW = { width: 1280, height: 720 };
 
-/** The simulation's fixed step, in seconds: 60 updates a second whatever the display's rate. */
-export const STEP = 1 / 60;
+/** The painted scene sits above the inventory strip. */
+export const STAGE = { width: 1280, height: 592 };
 
-export const PLAYER = {
-  width: 72,
-  height: 24,
-  speed: 560,
-  invulnerable: 1.5,
+/** The inventory strip along the bottom edge. */
+export const STRIP = { y: 592, height: 128, slot: 76, gap: 8, x: 246 };
+
+/** Walking speed in logical pixels per second at full scale; a double click runs. */
+export const WALK_SPEED = 260;
+export const RUN_FACTOR = 2.1;
+
+/** Seconds a spoken line stays up per character, with a floor, before it moves on by itself. */
+export const LINE_SECONDS_PER_CHAR = 0.045;
+export const LINE_MIN_SECONDS = 1.6;
+
+/** Characters revealed per second when a line types itself out. */
+export const TYPE_SPEED = 90;
+
+/** Fade between scenes, seconds each way: short, so no one waits on a door. */
+export const FADE_SECONDS = 0.22;
+
+export const SAVE_KEY = 'hollowmere-light-save-v1';
+
+export const FONT_SERIF = '"Palatino Linotype", "Book Antiqua", Palatino, Georgia, "DejaVu Serif", serif';
+export const FONT_SANS = '"Gill Sans", "Trebuchet MS", "Ubuntu", "DejaVu Sans", sans-serif';
+
+/** The shared palette: dusk over a flooded town, lit by amber lamps. */
+export const INK = {
+  night: '#141a2e',
+  dusk: '#263257',
+  slate: '#4a5a78',
+  tide: '#2f6670',
+  moss: '#5d7449',
+  rust: '#a4462f',
+  amber: '#f2a541',
+  lamp: '#ffd98f',
+  paper: '#efe2c4',
+  oilskin: '#e3b23c',
+  plum: '#5b3a5e',
 };
-
-export const LIVES = 3;
-
-export const BLOCK = {
-  minWidth: 40,
-  maxWidth: 110,
-  height: 36,
-  speed: 240,
-  speedPerLevel: 30,
-  speedJitter: 90,
-  interval: 0.55,
-  intervalScale: 0.88,
-  minInterval: 0.14,
-  dodgePoints: 1,
-};
-
-export const COIN = {
-  size: 24,
-  speed: 190,
-  speedPerLevel: 14,
-  interval: 1.4,
-  intervalJitter: 0.8,
-  points: 10,
-};
-
-/** Seconds of play per level, and the last level: speeds and spawn rates stop growing there. */
-export const LEVEL = { seconds: 12, max: 12 };
-
-/** How many falling things can exist at once; the pool is allocated once, at boot. */
-export const POOL_SIZE = 64;
-
-export const PALETTE = {
-  backdrop: '#11141b',
-  sky: '#1b1f2a',
-  ground: '#2a3040',
-  player: '#4fc3f7',
-  block: '#e5534b',
-  coin: '#f2c94c',
-  panel: '#252b38',
-  text: '#eef1f5',
-  muted: '#8b93a3',
-};
-
-export const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
-
-/** Where the best score is kept between visits (this browser only). */
-export const BEST_KEY = 'block-dodger.best';
