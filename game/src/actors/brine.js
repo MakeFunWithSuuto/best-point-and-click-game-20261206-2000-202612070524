@@ -2,10 +2,6 @@
 // a red shawl and headscarf, a ladle always in hand.
 import { blinking, breath, eye, inked, limb, mouth } from './body.js';
 
-const SHAWL = '#b3402f';
-const DRESS = '#4d5b7a';
-const SKIN = '#d79a74';
-
 export function drawBrine(ctx, pose, t) {
   const b = breath(t, 3) * 1.4;
   ctx.save();
@@ -68,3 +64,8 @@ export function drawBrine(ctx, pose, t) {
   inked(ctx, '#9aa3ad', (c) => c.ellipse(72 + stir, -44, 8, 5, 0, 0, Math.PI * 2), 2);
   ctx.restore();
 }
+
+// Palette: read only while drawing, so it can sit below the figure it colours.
+const SHAWL = '#b3402f';
+const DRESS = '#4d5b7a';
+const SKIN = '#d79a74';

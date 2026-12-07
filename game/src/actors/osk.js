@@ -2,11 +2,6 @@
 // as a cartwheel, a white beard to his belt and a punt pole taller than he is.
 import { blinking, breath, eye, inked, limb, mouth } from './body.js';
 
-const COAT = '#2b3a5c';
-const HAT = '#3a2c2a';
-const BEARD = '#e9e4d6';
-const SKIN = '#c98f6c';
-
 export function drawOsk(ctx, pose, t) {
   const b = breath(t, 4);
   const lean = pose.mood === 'proud' ? -6 : 0;
@@ -92,3 +87,9 @@ export function drawOsk(ctx, pose, t) {
 }
 
 export const OSK_HEIGHT = 264;
+
+// Palette: read only while drawing, so it can sit below the figure it colours.
+const COAT = '#2b3a5c';
+const HAT = '#3a2c2a';
+const BEARD = '#e9e4d6';
+const SKIN = '#c98f6c';

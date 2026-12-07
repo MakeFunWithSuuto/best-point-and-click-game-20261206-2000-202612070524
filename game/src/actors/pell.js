@@ -3,14 +3,6 @@
 // satchel make her read in silhouette from across any scene.
 import { blinking, breath, eye, inked, limb, mouth, stride } from './body.js';
 
-const OILSKIN = '#e3b23c';
-const OILSKIN_DARK = '#b5832a';
-const SCARF = '#2f7a80';
-const SKIN = '#eab48c';
-const TROUSERS = '#2c3150';
-const BOOT = '#3b2418';
-const SATCHEL = '#7b4a2b';
-
 export function drawPell(ctx, pose, t) {
   const s = stride(pose.walk, pose.moving, 13);
   const lift = pose.moving ? -s.bob : breath(t, 1) * 0.5;
@@ -134,3 +126,12 @@ export function drawPell(ctx, pose, t) {
 }
 
 export const PELL_HEIGHT = 180;
+
+// Palette: read only while drawing, so it can sit below the figure it colours.
+const OILSKIN = '#e3b23c';
+const OILSKIN_DARK = '#b5832a';
+const SCARF = '#2f7a80';
+const SKIN = '#eab48c';
+const TROUSERS = '#2c3150';
+const BOOT = '#3b2418';
+const SATCHEL = '#7b4a2b';

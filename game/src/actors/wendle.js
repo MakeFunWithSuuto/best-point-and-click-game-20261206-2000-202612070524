@@ -2,11 +2,6 @@
 // overhangs his chin, sleeve garters and a waistcoat with one button always undone.
 import { blinking, breath, eye, inked, limb, mouth } from './body.js';
 
-const SHIRT = '#e7dcc4';
-const WAISTCOAT = '#6a3a3e';
-const SKIN = '#e0a98a';
-const VISOR = '#3f8a5a';
-
 export function drawWendle(ctx, pose, t) {
   const b = breath(t, 2);
   limb(ctx, -8, -80, -10, -4, 11, '#33304a');
@@ -79,3 +74,9 @@ export function drawWendle(ctx, pose, t) {
   inked(ctx, SKIN, (c) => c.arc(28 + reach * 20, -108 - reach * 26, 6, 0, Math.PI * 2), 2);
   ctx.restore();
 }
+
+// Palette: read only while drawing, so it can sit below the figure it colours.
+const SHIRT = '#e7dcc4';
+const WAISTCOAT = '#6a3a3e';
+const SKIN = '#e0a98a';
+const VISOR = '#3f8a5a';

@@ -2,10 +2,6 @@
 // white tufts of hair and a leather apron heavy with tools.
 import { breath, inked, limb, mouth } from './body.js';
 
-const APRON = '#7a5236';
-const SHIRT = '#8aa0b8';
-const SKIN = '#e6b596';
-
 export function drawTock(ctx, pose, t) {
   const b = breath(t, 5);
   const hop = pose.mood === 'glad' ? Math.abs(Math.sin(t * 6)) * 6 : 0;
@@ -56,3 +52,8 @@ export function drawTock(ctx, pose, t) {
   inked(ctx, SKIN, (c) => c.arc(31, -64, 5, 0, Math.PI * 2), 2);
   ctx.restore();
 }
+
+// Palette: read only while drawing, so it can sit below the figure it colours.
+const APRON = '#7a5236';
+const SHIRT = '#8aa0b8';
+const SKIN = '#e6b596';
