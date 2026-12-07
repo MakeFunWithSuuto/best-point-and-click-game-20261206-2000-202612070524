@@ -9,7 +9,7 @@ const SHOTS = [
   ['1-wick-quay.jpg', 'cover'],
   ['2-lantern-row.jpg', 'market'],
   ['3-clock-loft.jpg', 'clock'],
-  ['4-lamp-room.jpg', 'lamp'],
+  ['4-journal.jpg', 'journal'],
 ];
 const CAP = 256 * 1024;
 

@@ -147,12 +147,21 @@ export function drawStrip(ctx, state, hover, held, t) {
 
   const solved = state.solved.length;
   const x = VIEW.width - 184;
-  ctx.font = `15px ${FONT_SANS}`;
-  ctx.fillStyle = 'rgba(244,234,210,0.75)';
-  ctx.fillText('Story threads', x, STRIP.y + 38);
-  ctx.font = `bold 30px ${FONT_SERIF}`;
+  let titleSize = 19;
+  do {
+    ctx.font = `italic bold ${titleSize}px ${FONT_SERIF}`;
+    titleSize -= 1;
+  } while (ctx.measureText('Hollowmere Light').width > VIEW.width - x - 10 && titleSize > 10);
+  ctx.fillStyle = '#f4ead2';
+  ctx.fillText('Hollowmere Light', x, STRIP.y + 34);
+  ctx.font = `bold 28px ${FONT_SERIF}`;
   ctx.fillStyle = '#f2c56e';
-  ctx.fillText(`${solved} / ${THREADS.length}`, x, STRIP.y + 72);
+  const count = `${solved} / ${THREADS.length}`;
+  ctx.fillText(count, x, STRIP.y + 70);
+  const countWidth = ctx.measureText(count).width;
+  ctx.font = `14px ${FONT_SANS}`;
+  ctx.fillStyle = 'rgba(244,234,210,0.75)';
+  ctx.fillText('threads', x + countWidth + 8, STRIP.y + 68);
   for (let i = 0; i < THREADS.length; i += 1) {
     ctx.fillStyle = i < solved ? '#f2a541' : 'rgba(244,234,210,0.2)';
     ctx.beginPath();

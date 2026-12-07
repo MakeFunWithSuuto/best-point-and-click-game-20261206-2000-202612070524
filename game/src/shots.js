@@ -56,6 +56,23 @@ const STAGES = {
     held: 'oilcan',
     pointer: [318, 300],
   },
+  journal: {
+    scene: 'rock',
+    player: [560, 520, 1],
+    solved: ['stove', 'telescope', 'keeper', 'gossip', 'cat', 'clock', 'chime', 'bell', 'crossing', 'wick'],
+    inventory: ['stampedLetter', 'photograph', 'wick', 'lensCloth', 'matchbox'],
+    flags: { metWendle: true, stoveLit: true, letterStamped: true, ferryReady: true, bellHung: true, knowsKeeper: true, sawLamp: true, catFed: true, clockRunning: true },
+    memories: (s) => {
+      ALL_MET(s);
+      remember(s, 'osk', 'photo', 'You showed him the old photograph, and he told you about the Long Night.');
+      remember(s, 'brine', 'met', 'You stopped at her stall on the last night of the round.');
+      remember(s, 'brine', 'bell', 'You brought her the news about Tock and the bell.');
+      remember(s, 'tock', 'oiled', 'You brought his oilcan back and started the town clock.');
+      remember(s, 'osk', 'bell', 'You brought his ferry bell back from Tock\'s clock.');
+      remember(s, 'osk', 'crossing', 'You talked him into rowing to the Rock again.');
+    },
+    overlay: 'journal',
+  },
   lamp: {
     scene: 'lampRoom',
     player: [740, 520, 1],
@@ -101,6 +118,7 @@ export function stageShot(game, name, { enterScene, update, render }) {
     offer(game.dialogue, stage.choices);
     game.busy = true;
   }
+  game.overlay = stage.overlay ?? null;
   if (stage.toast) game.toasts.push({ text: stage.toast[0], kind: stage.toast[1], age: 1 });
   if (stage.pointer) Object.assign(game.pointer, { x: stage.pointer[0], y: stage.pointer[1], inside: true });
   update(0.016);
