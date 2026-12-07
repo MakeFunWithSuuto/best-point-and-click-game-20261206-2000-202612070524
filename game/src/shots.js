@@ -27,24 +27,17 @@ const STAGES = {
   },
   market: {
     scene: 'market',
-    player: [600, 520, -1],
-    solved: ['stove', 'telescope', 'keeper'],
-    inventory: ['stampedLetter', 'photograph', 'tideTable', 'matchbox'],
-    flags: { metWendle: true, stoveLit: true, letterStamped: true, tideTaken: true, photoTaken: true, knowsBell: true, knowsKeeper: true, sawLamp: true },
+    player: [760, 520, 1],
+    solved: ['stove', 'telescope', 'keeper', 'gossip'],
+    inventory: ['stampedLetter', 'photograph', 'tideTable', 'eelPie', 'matchbox'],
+    flags: { metWendle: true, stoveLit: true, letterStamped: true, tideTaken: true, photoTaken: true, knowsBell: true, knowsKeeper: true, sawLamp: true, askedCat: true },
     memories: (s) => {
       ALL_MET(s);
       remember(s, 'brine', 'met', 'You stopped at her stall on the last night of the round.');
+      remember(s, 'brine', 'bell', 'You brought her the news about Tock and the bell.');
     },
-    choices: [
-      { text: 'Tock has Osk\'s ferry bell hanging in his clock.', value: 'bell', memory: 'you heard it from Osk' },
-      { text: 'Osk won\'t row anyone to the Light.', value: 'old' },
-      { text: 'Osk was the lighthouse keeper.', value: 'keeper', memory: 'Osk told you himself' },
-      { text: 'The great lamp at the Light has no wick.', value: 'wick', memory: 'you saw it through the telescope' },
-      { text: 'What\'s the cat sitting on?', value: 'cat' },
-      { text: 'Night, Auntie.', value: 'bye' },
-    ],
-    choiceHover: 0,
-    pointer: [700, 388],
+    line: ['brine', 'There\'s my little newshound. Tock and his magpie ways, ha!', { memory: 'remembers the news you brought' }],
+    held: 'eelPie',
   },
   clock: {
     scene: 'clock',
